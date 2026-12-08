@@ -1,0 +1,6 @@
+docker build   -f /home/vinay/docker_files/1_14/Dockerfile.frontend   -t frontend-app   /home/vinay/docker_files/
+docker run -d -p 5001:5001 --name frontend frontend-app
+
+
+docker build   -f /home/vinay/docker_files/1_14/Dockerfile.backend   -t backend-app   /home/vinay/docker_files/
+docker run -d -p 8080:8080 --name backend backend-app

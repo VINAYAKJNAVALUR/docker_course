@@ -1,1 +1,9 @@
-# use here COPY 1_13 .
+FROM golang:1.16.15
+WORKDIR /srv/app/
+COPY 1_13/ .
+ENV REQUEST_ORIGIN=http://localhost:5001
+RUN go version
+RUN go build
+RUN go test ./...
+EXPOSE 8080
+CMD ["./server"]
